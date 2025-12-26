@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>প্রোফাইল ফ্রেম জেনারেটর</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600&display=swap');
+
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #f4f6f9;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .privacy-note {
+            text-align: center;
+            color: #d9534f;
+            font-size: 14px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .editor-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .editor-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .section-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .file-upload {
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 5px;
+            background: #f9f9f9;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* Frames Styling */
+        .frames-container {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .frame-thumb {
+            width: 80px;
+            height: 80px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+
+        .frame-thumb.active {
+            border-color: #28a745;
+            box-shadow: 0 0 5px rgba(40, 167, 69, 0.5);
+        }
+
+        /* Preview & Canvas */
+        .preview-box {
+            text-align: center;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        canvas {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ccc;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Zoom Slider Styling */
+        .zoom-control-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e9ecef;
+            border-radius: 5px;
+        }
+        
+        input[type=range] {
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .download-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #124e66;
+            color: white;
+            text-align: center;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+            text-decoration: none;
+        }
+
+        .download-btn:hover {
+            background-color: #0e3c4e;
+        }
+
+        .credit {
+            text-align: center;
+            margin-top: 20px;
+            padding-bottom: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+                <h2>প্রোফাইল ফ্রেম জেনারেটর</h2>
+        <div class="editor-grid">
+            <div class="controls">
+                <label class="section-title">ছবি বাছাই করুন</label>
+                <input type="file" id="uploadInput" class="file-upload" accept="image/*">
+
+                <div class="zoom-control-box">
+                    <label class="section-title">ছবি জুম (Zoom) করুন:</label>
+                    <input type="range" id="zoomSlider" min="0.5" max="3" step="0.1" value="1" disabled>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <label class="section-title">২. ফ্রেম বাছাই করুন</label>
+                    <div class="frames-container">
+                        <img src="btclf_frame.png" class="frame-thumb active" onclick="selectFrame(this)">
+                        <img src="f2.png" class="frame-thumb" onclick="selectFrame(this)">
+                        <img src="btclf_frame.png" class="frame-thumb" onclick="selectFrame(this)">
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-box">
+                <canvas id="canvas" width="1000" height="1000"></canvas>
+                <a id="downloadLink" class="download-btn">ডাউনলোড করুন</a>
+            </div>
+        </div>
+
+        <div class="credit">
+            Design & Develop by <a href="https://www.facebook.com/RJTanjid24" target="_blank" style="text-decoration: none; color: #124e66; font-weight: bold;">RJ Tanjid</a>
+        </div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const uploadInput = document.getElementById('uploadInput');
+        const downloadLink = document.getElementById('downloadLink');
+        const zoomSlider = document.getElementById('zoomSlider');
+
+        let userImage = new Image();
+        let frameImage = new Image();
+        let zoomLevel = 1; // ডিফল্ট জুম লেভেল
+
+        // ডিফল্ট ফ্রেম সেট করা
+        let currentFrameSrc = document.querySelector('.frame-thumb.active').src;
+        frameImage.src = currentFrameSrc;
+
+        frameImage.onload = () => {
+            draw();
+        };
+
+        // ছবি আপলোড হ্যান্ডলার
+        uploadInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    userImage.src = event.target.result;
+                    // ছবি লোড হলে স্লাইডার একটিভ হবে এবং রিসেট হবে
+                    zoomSlider.disabled = false;
+                    zoomSlider.value = 1;
+                    zoomLevel = 1;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // ব্যবহারকারীর ছবি লোড হলে
+        userImage.onload = () => {
+            draw();
+        };
+
+        // জুম স্লাইডার হ্যান্ডলার
+        zoomSlider.addEventListener('input', (e) => {
+            zoomLevel = parseFloat(e.target.value);
+            draw();
+        });
+
+        // ফ্রেম সিলেকশন
+        function selectFrame(imgElement) {
+            document.querySelectorAll('.frame-thumb').forEach(img => img.classList.remove('active'));
+            imgElement.classList.add('active');
+            frameImage.src = imgElement.src;
+        }
+
+        // মূল ড্রয়িং ফাংশন
+        function draw() {
+            // ১. ক্যানভাস ক্লিয়ার
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // ২. ব্যবহারকারীর ছবি আঁকা (জুম লজিক সহ)
+            if (userImage.src) {
+                // ক্যানভাসে ছবি ফিট করার বেস স্কেল বের করা
+                const baseScale = Math.max(canvas.width / userImage.width, canvas.height / userImage.height);
+                
+                // স্লাইডারের ভ্যালু দিয়ে স্কেল গুণ করা
+                const finalScale = baseScale * zoomLevel;
+
+                // সেন্টার পজিশন বের করা
+                const x = (canvas.width / 2) - (userImage.width / 2) * finalScale;
+                const y = (canvas.height / 2) - (userImage.height / 2) * finalScale;
+
+                ctx.drawImage(userImage, x, y, userImage.width * finalScale, userImage.height * finalScale);
+            }
+
+            // ৩. ফ্রেম আঁকা
+            ctx.drawImage(frameImage, 0, 0, canvas.width, canvas.height);
+
+            // ৪. ডাউনলোড লিংক রেডি করা
+            prepareDownload();
+        }
+
+        function prepareDownload() {
+            const dataUrl = canvas.toDataURL('image/png');
+            downloadLink.href = dataUrl;
+            downloadLink.download = 'profile-frame-rj-tanjid.png';
+        }
+    </script>
+</body>
+</html>
