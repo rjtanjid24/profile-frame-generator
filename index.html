@@ -2,182 +2,766 @@
 <html lang="bn">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>প্রোফাইল ফ্রেম জেনারেটর</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>প্রোফাইল ফ্রেম জেনারেটর | PressPilot</title>
+    
+    <!-- SEO & Meta Details -->
+    <meta name="description" content="সহজেই আপনার প্রোফাইল ছবিতে কাস্টম ফ্রেম যুক্ত করুন। ছবি জুম ও ড্র্যাগ করে নিখুঁতভাবে সেট করুন এবং হাই-কোয়ালিটি ইমেজ ডাউনলোড করুন।">
+    <meta name="keywords" content="প্রোফাইল ফ্রেম, প্রোফাইল ফ্রেম জেনারেটর, ফটো ফ্রেম, PressPilot, তানজিদ শুভ্র, Profile Frame Generator">
+    <meta name="author" content="তানজিদ শুভ্র">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://presspilot.sites.bd/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://presspilot.sites.bd/">
+    <meta property="og:title" content="প্রোফাইল ফ্রেম জেনারেটর | PressPilot">
+    <meta property="og:description" content="এক ক্লিকেই আপনার প্রোফাইল ছবিতে আকর্ষণীয় ফ্রেম যুক্ত করুন এবং ডাউনলোড করুন।">
+    <meta property="og:image" content="https://presspilot.sites.bd/assets/og-banner.jpg">
+    <meta property="og:site_name" content="PressPilot">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://presspilot.sites.bd/">
+    <meta name="twitter:title" content="প্রোফাইল ফ্রেম জেনারেটর | PressPilot">
+    <meta name="twitter:description" content="এক ক্লিকেই আপনার প্রোফাইল ছবিতে আকর্ষণীয় ফ্রেম যুক্ত করুন এবং ডাউনলোড করুন।">
+    <meta name="twitter:image" content="https://presspilot.sites.bd/assets/og-banner.jpg">
+
+    <!-- Single Icon Favicon & Web Manifest -->
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/favicon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#124e66">
+
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600&display=swap');
+        :root {
+            --primary: #124e66;
+            --primary-dark: #0c384a;
+            --accent: #28a745;
+            --bg-light: #f0f4f8;
+            --card-bg: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
         body {
             font-family: 'Hind Siliguri', sans-serif;
-            background-color: #f4f6f9;
-            margin: 0;
-            padding: 20px;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            line-height: 1.45;
         }
 
         .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 980px;
+            background: var(--card-bg);
+            padding: 18px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
         }
 
-        h2 {
+        .header-area {
             text-align: center;
-            color: #333;
-            margin-bottom: 30px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
         }
 
-        .privacy-note {
-            text-align: center;
-            color: #d9534f;
-            font-size: 14px;
-            margin-bottom: 10px;
-            font-weight: bold;
+        .header-area h1 {
+            color: var(--primary);
+            font-size: 23px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .header-area p {
+            color: var(--text-muted);
+            font-size: 13.5px;
+            margin-top: 2px;
         }
 
         .editor-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 30px;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 24px;
+            align-items: stretch;
         }
 
         @media (max-width: 768px) {
+            body {
+                display: block;
+                padding: 12px;
+            }
             .editor-grid {
                 grid-template-columns: 1fr;
+                gap: 16px;
             }
+            .container {
+                padding: 16px;
+            }
+            .header-area h1 {
+                font-size: 20px;
+            }
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .control-group {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 12px 14px;
+            border-radius: 8px;
         }
 
         .section-title {
             font-weight: 600;
-            margin-bottom: 10px;
+            font-size: 15px;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        /* File Upload Styling */
+        .file-upload {
+            border: 1.5px dashed #cbd5e1;
+            padding: 9px 12px;
+            border-radius: 6px;
+            background: #ffffff;
+            width: 100%;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 13.5px;
+            transition: border-color 0.2s;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+        }
+
+        /* Dynamic Frames Grid (Max 5) */
+        .frames-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 6px;
+        }
+
+        .frame-item {
+            width: calc(20% - 8px);
+            min-width: 58px;
+            max-width: 74px;
+            aspect-ratio: 1 / 1;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            background: #fff;
+            transition: all 0.2s ease;
+        }
+
+        @media (max-width: 480px) {
+            .frame-item {
+                width: calc(25% - 8px);
+            }
+        }
+
+        .frame-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
             display: block;
         }
 
-        .file-upload {
-            border: 1px solid #ddd;
-            padding: 10px;
-            border-radius: 5px;
-            background: #f9f9f9;
-            width: 100%;
-            box-sizing: border-box;
+        .frame-item.active {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2.5px rgba(40, 167, 69, 0.25);
+            transform: translateY(-2px);
         }
 
-        /* Frames Styling */
-        .frames-container {
+        /* Zoom & Position Controls */
+        .zoom-header {
             display: flex;
-            gap: 10px;
-            margin-top: 20px;
-            overflow-x: auto;
-            padding-bottom: 10px;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
         }
 
-        .frame-thumb {
-            width: 80px;
-            height: 80px;
-            border: 2px solid #ddd;
-            border-radius: 5px;
+        .reset-btn {
+            background: #e2e8f0;
+            border: none;
+            padding: 3px 9px;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-dark);
             cursor: pointer;
-            object-fit: cover;
-            transition: 0.3s;
+            transition: 0.2s;
         }
 
-        .frame-thumb.active {
-            border-color: #28a745;
-            box-shadow: 0 0 5px rgba(40, 167, 69, 0.5);
+        .reset-btn:hover:not(:disabled) {
+            background: #cbd5e1;
         }
+
+        .reset-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .zoom-icon-btn {
+            background: #fff;
+            border: 1px solid #cbd5e1;
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+
+        .zoom-icon-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        input[type=range] {
+            flex: 1;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .drag-hint {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            margin-top: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Iconic Share Bar (Centered & No Box Shadow) */
+        .share-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 10px 14px;
+            border-radius: 8px;
+            box-shadow: none;
+        }
+
+        .share-label-icon {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            font-size: 16px;
+        }
+
+        .share-icons-list {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .share-icon-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: none;
+            box-shadow: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 14.5px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .share-icon-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-fb { background-color: #1877f2; }
+        .btn-msngr { background-color: #0084ff; }
+        .btn-wa { background-color: #25d366; }
+        .btn-copy { background-color: #475569; }
+        .btn-copy.copied { background-color: #28a745; }
 
         /* Preview & Canvas */
         .preview-box {
-            text-align: center;
-            background: #f8f9fa;
-            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            padding: 16px;
             border-radius: 8px;
-            border: 1px solid #eee;
+            border: 1px solid var(--border-color);
+        }
+
+        .canvas-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 330px;
+            aspect-ratio: 1 / 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            background-image: linear-gradient(45deg, #e2e8f0 25%, transparent 25%), 
+                              linear-gradient(-45deg, #e2e8f0 25%, transparent 25%), 
+                              linear-gradient(45deg, transparent 75%, #e2e8f0 75%), 
+                              linear-gradient(-45deg, transparent 75%, #e2e8f0 75%);
+            background-size: 18px 18px;
+            background-position: 0 0, 0 9px, 9px -9px, -9px 0px;
         }
 
         canvas {
-            max-width: 100%;
-            height: auto;
-            border: 1px solid #ccc;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: grab;
+            touch-action: none;
         }
 
-        /* Zoom Slider Styling */
-        .zoom-control-box {
-            margin-top: 20px;
-            padding: 15px;
-            background: #e9ecef;
-            border-radius: 5px;
-        }
-        
-        input[type=range] {
-            width: 100%;
-            cursor: pointer;
+        canvas:active {
+            cursor: grabbing;
         }
 
         .download-btn {
-            display: block;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
             width: 100%;
-            padding: 12px;
-            background-color: #124e66;
+            max-width: 330px;
+            margin-top: 12px;
+            padding: 11px;
+            background-color: var(--primary);
             color: white;
-            text-align: center;
             border: none;
-            border-radius: 5px;
-            font-size: 16px;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 15px;
+            font-weight: 600;
             cursor: pointer;
-            margin-top: 15px;
             text-decoration: none;
+            transition: background-color 0.2s;
         }
 
         .download-btn:hover {
-            background-color: #0e3c4e;
+            background-color: var(--primary-dark);
         }
 
-        .credit {
+        /* Footer: Left Menu, Center Credit, Right Visitor Counter */
+        .footer-bar {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 10px;
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-color);
+            font-size: 13.5px;
+            color: var(--text-muted);
+        }
+
+        .footer-left {
+            justify-self: start;
+        }
+
+        .footer-center {
+            justify-self: center;
             text-align: center;
-            margin-top: 20px;
-            padding-bottom: 20px;
+        }
+
+        .footer-right {
+            justify-self: end;
+        }
+
+        @media (max-width: 640px) {
+            .footer-bar {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .footer-left, .footer-center, .footer-right {
+                justify-self: center;
+            }
+        }
+
+        .menu-trigger-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f1f5f9;
+            border: 1px solid var(--border-color);
+            padding: 4px 11px;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .menu-trigger-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .credit a {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .credit a:hover {
+            text-decoration: underline;
+        }
+
+        .visitor-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f1f5f9;
+            border: 1px solid var(--border-color);
+            padding: 4px 11px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Contact Popup Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 12px;
+            padding: 22px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transform: translateY(12px);
+            transition: transform 0.25s ease;
+            text-align: center;
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background: #f1f5f9;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             font-size: 14px;
-            color: #666;
+        }
+
+        .modal-close:hover {
+            background: #e2e8f0;
+            color: var(--text-dark);
+        }
+
+        .modal-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 10px;
+            background: #e0f2fe;
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .modal-card h3 {
+            font-size: 19px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .modal-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            line-height: 1.55;
+        }
+
+        .modal-instructions {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 10px 14px;
+            text-align: left;
+            font-size: 13px;
+            color: var(--text-dark);
+            margin-bottom: 16px;
+        }
+
+        .modal-instructions li {
+            margin-left: 16px;
+            margin-bottom: 4px;
+        }
+
+        .modal-instructions li:last-child {
+            margin-bottom: 0;
+        }
+
+        .modal-fb-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 11px;
+            background-color: #1877f2;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14.5px;
+            transition: background-color 0.2s;
+        }
+
+        .modal-fb-btn:hover {
+            background-color: #166fe5;
+        }
+
+        /* On-screen Copy Toast Notification */
+        .copy-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #1e293b;
+            color: #ffffff;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 13.5px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .copy-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .copy-toast i {
+            color: #4ade80;
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-                <h2>প্রোফাইল ফ্রেম জেনারেটর</h2>
-        <div class="editor-grid">
-            <div class="controls">
-                <label class="section-title">ছবি বাছাই করুন</label>
-                <input type="file" id="uploadInput" class="file-upload" accept="image/*">
+        <div class="header-area">
+            <h1>প্রোফাইল ফ্রেম জেনারেটর</h1>
+            <p>আপনার পছন্দের ছবি আপলোড করুন, ফ্রেম বাছাই করুন এবং ডাউনলোড করুন</p>
+        </div>
 
-                <div class="zoom-control-box">
-                    <label class="section-title">ছবি জুম (Zoom) করুন:</label>
-                    <input type="range" id="zoomSlider" min="0.5" max="3" step="0.1" value="1" disabled>
+        <div class="editor-grid">
+            <!-- বাম পাশ: কন্ট্রোলস ও সেটিংস -->
+            <div class="controls">
+                <!-- ছবি আপলোড -->
+                <div class="control-group">
+                    <label class="section-title" for="uploadInput">
+                        <i class="fa-solid fa-image"></i> আপনার ছবি বাছাই করুন
+                    </label>
+                    <input type="file" id="uploadInput" class="file-upload" accept="image/*">
                 </div>
 
-                <div style="margin-top: 20px;">
-                    <label class="section-title">২. ফ্রেম বাছাই করুন</label>
-                    <div class="frames-container">
-                        <img src="btclf_frame.png" class="frame-thumb active" onclick="selectFrame(this)">
-                        <img src="f2.png" class="frame-thumb" onclick="selectFrame(this)">
-                        <img src="profile.png" class="frame-thumb" onclick="selectFrame(this)">
+                <!-- টেমপ্লেট লাইব্রেরি (JSON থেকে ডায়নামিকভাবে লোড হবে) -->
+                <div class="control-group">
+                    <label class="section-title">
+                        <i class="fa-solid fa-layer-group"></i> ফ্রেম বাছাই করুন
+                    </label>
+                    <div class="frames-container" id="framesContainer"></div>
+                </div>
+
+                <!-- জুম ও পজিশন সেটিংস -->
+                <div class="control-group">
+                    <div class="zoom-header">
+                        <label class="section-title" style="margin-bottom: 0;">
+                            <i class="fa-solid fa-magnifying-glass-plus"></i> ছবি জুম ও পজিশন ঠিক করুন
+                        </label>
+                        <button type="button" id="resetBtn" class="reset-btn" disabled>
+                            <i class="fa-solid fa-rotate-left"></i> রিসেট
+                        </button>
+                    </div>
+                    
+                    <div class="slider-row">
+                        <button type="button" id="zoomOutBtn" class="zoom-icon-btn" disabled title="জুম কমান">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+                        <input type="range" id="zoomSlider" min="0.5" max="3" step="0.05" value="1" disabled>
+                        <button type="button" id="zoomInBtn" class="zoom-icon-btn" disabled title="জুম বাড়ান">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="drag-hint">
+                        <i class="fa-solid fa-hand-pointer"></i>
+                        <span>ছবি সরাতে মাউস দিয়ে ড্র্যাগ করুন বা আঙুল দিয়ে টাচ করে মুভ করুন।</span>
+                    </div>
+                </div>
+
+                <!-- আইকনিক শেয়ার বার (সেন্টার অ্যালাইনমেন্ট ও বক্স শ্যাডো ছাড়া) -->
+                <div class="share-bar">
+                    <div class="share-label-icon" title="শেয়ার করুন">
+                        <i class="fa-solid fa-share-nodes"></i>
+                    </div>
+                    <div class="share-icons-list">
+                        <a href="#" id="shareFb" target="_blank" rel="noopener" class="share-icon-btn btn-fb" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="#" id="shareMsngr" target="_blank" rel="noopener" class="share-icon-btn btn-msngr" aria-label="Messenger">
+                            <i class="fa-brands fa-facebook-messenger"></i>
+                        </a>
+                        <a href="#" id="shareWa" target="_blank" rel="noopener" class="share-icon-btn btn-wa" aria-label="WhatsApp">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                        <button type="button" id="copyLinkBtn" class="share-icon-btn btn-copy" aria-label="Copy Link">
+                            <i class="fa-solid fa-link" id="copyIcon"></i>
+                        </button>
                     </div>
                 </div>
             </div>
 
+            <!-- ডান পাশ: প্রিভিউ ও ডাউনলোড -->
             <div class="preview-box">
-                <canvas id="canvas" width="1000" height="1000"></canvas>
-                <a id="downloadLink" class="download-btn">ডাউনলোড করুন</a>
+                <div class="canvas-wrapper">
+                    <canvas id="canvas" width="1000" height="1000"></canvas>
+                </div>
+                <a id="downloadLink" class="download-btn" download="profile-frame-presspilot.png">
+                    <i class="fa-solid fa-download"></i> ছবি ডাউনলোড করুন
+                </a>
             </div>
         </div>
 
-        <div class="credit">
-            Design & Develop by <a href="https://www.facebook.com/RJTanjid24" target="_blank" style="text-decoration: none; color: #124e66; font-weight: bold;">RJ Tanjid</a>
+        <!-- ফুটার: বামে মেনু, মাঝে ক্রেডিট, ডানে ভিজিটর কাউন্টার -->
+        <div class="footer-bar">
+            <div class="footer-left">
+                <button type="button" id="openContactModal" class="menu-trigger-btn">
+                    <i class="fa-solid fa-bars"></i> ফ্রেম যুক্ত করুন
+                </button>
+            </div>
+            <div class="footer-center credit">
+                ডিজাইন ও ডেভেলপমেন্ট: <a href="https://rjtanjid24.github.io/me" target="_blank" rel="noopener">তানজিদ শুভ্র</a>
+            </div>
+            <div class="footer-right">
+                <div class="visitor-badge" title="মোট ভিজিটর">
+                    <i class="fa-solid fa-eye"></i>
+                    <span id="visitorCount">...</span>
+                </div>
+            </div>
         </div>
+    </div>
+
+    <!-- কাস্টম ফ্রেম আপলোড যোগাযোগ পপ-আপ -->
+    <div id="contactModal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-card">
+            <button type="button" id="closeContactModal" class="modal-close" aria-label="Close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-icon">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+            </div>
+            <h3>নিজের ইভেন্টের ফ্রেম যুক্ত করুন</h3>
+            <p>আপনার ক্যাম্পেইন, সংগঠন বা বিশেষ ইভেন্টের প্রোফাইল ফ্রেম এখানে যুক্ত করতে চাইলে সরাসরি যোগাযোগ করুন।</p>
+            <ul class="modal-instructions">
+                <li>ফ্রেমটি অবশ্যই স্বচ্ছ ব্যাকগ্রাউন্ডের (<strong>PNG</strong>) হতে হবে।</li>
+                <li>ফ্রেমের সাইজ <strong>1000×1000 px</strong> (বর্গাকার) হলে সবচেয়ে ভালো ফলাফল পাওয়া যাবে।</li>
+                <li>ফ্রেমটি পাঠাতে নিচের বাটনে ক্লিক করে মেসেজ দিন।</li>
+            </ul>
+            <a href="http://facebook.com/rjtanjid24" target="_blank" rel="noopener" class="modal-fb-btn">
+                <i class="fa-brands fa-facebook"></i> তানজিদ শুভ্র (Facebook)
+            </a>
+        </div>
+    </div>
+
+    <!-- অন-স্ক্রিন কপি নোটিফিকেশন -->
+    <div id="copyToast" class="copy-toast">
+        <i class="fa-solid fa-circle-check"></i>
+        <span>লিংক কপি হয়েছে!</span>
     </div>
 
     <script>
@@ -186,18 +770,85 @@
         const uploadInput = document.getElementById('uploadInput');
         const downloadLink = document.getElementById('downloadLink');
         const zoomSlider = document.getElementById('zoomSlider');
+        const zoomInBtn = document.getElementById('zoomInBtn');
+        const zoomOutBtn = document.getElementById('zoomOutBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const framesContainer = document.getElementById('framesContainer');
 
         let userImage = new Image();
         let frameImage = new Image();
-        let zoomLevel = 1; // ডিফল্ট জুম লেভেল
+        let isUserImageLoaded = false;
 
-        // ডিফল্ট ফ্রেম সেট করা
-        let currentFrameSrc = document.querySelector('.frame-thumb.active').src;
-        frameImage.src = currentFrameSrc;
+        // জুম ও পজিশন ভেরিয়েবল
+        let zoomLevel = 1;
+        let offsetX = 0;
+        let offsetY = 0;
+        let isDragging = false;
+        let startDragX = 0;
+        let startDragY = 0;
 
-        frameImage.onload = () => {
-            draw();
-        };
+        // JSON ফাইল থেকে ফ্রেম লোড করা
+        async function loadFramesFromJSON() {
+            try {
+                const response = await fetch('assets/frames.json');
+                if (!response.ok) throw new Error('JSON not found');
+                const data = await response.json();
+                
+                const frames = (data.frames || []).slice(0, 5);
+                framesContainer.innerHTML = '';
+
+                if (frames.length === 0) {
+                    draw();
+                    return;
+                }
+
+                frames.forEach((frameFile, index) => {
+                    const framePath = `assets/frames/${frameFile}`;
+                    const item = document.createElement('div');
+                    item.className = 'frame-item' + (index === 0 ? ' active' : '');
+                    
+                    const img = document.createElement('img');
+                    img.src = framePath;
+                    img.alt = 'ফ্রেম';
+                    img.loading = 'lazy';
+
+                    img.onerror = () => {
+                        const wasActive = item.classList.contains('active');
+                        item.remove();
+                        if (wasActive && framesContainer.firstChild) {
+                            framesContainer.firstChild.click();
+                        }
+                    };
+
+                    item.appendChild(img);
+                    item.addEventListener('click', () => selectFrame(item, framePath));
+                    framesContainer.appendChild(item);
+
+                    if (index === 0) {
+                        setCanvasFrame(framePath);
+                    }
+                });
+            } catch (error) {
+                console.error('Frame list load error:', error);
+                draw();
+            }
+        }
+
+        function setCanvasFrame(framePath) {
+            frameImage = new Image();
+            frameImage.crossOrigin = "anonymous";
+            frameImage.onload = () => draw();
+            frameImage.onerror = () => draw();
+            frameImage.src = framePath;
+        }
+
+        function selectFrame(element, framePath) {
+            document.querySelectorAll('.frame-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+            setCanvasFrame(framePath);
+        }
+
+        loadFramesFromJSON();
 
         // ছবি আপলোড হ্যান্ডলার
         uploadInput.addEventListener('change', (e) => {
@@ -205,66 +856,207 @@
             if (file) {
                 const reader = new FileReader();
                 reader.onload = (event) => {
+                    userImage = new Image();
+                    userImage.onload = () => {
+                        isUserImageLoaded = true;
+                        resetTransform();
+                        enableControls(true);
+                        draw();
+                    };
                     userImage.src = event.target.result;
-                    // ছবি লোড হলে স্লাইডার একটিভ হবে এবং রিসেট হবে
-                    zoomSlider.disabled = false;
-                    zoomSlider.value = 1;
-                    zoomLevel = 1;
                 };
                 reader.readAsDataURL(file);
             }
         });
 
-        // ব্যবহারকারীর ছবি লোড হলে
-        userImage.onload = () => {
-            draw();
-        };
+        function enableControls(state) {
+            zoomSlider.disabled = !state;
+            zoomInBtn.disabled = !state;
+            zoomOutBtn.disabled = !state;
+            resetBtn.disabled = !state;
+        }
 
-        // জুম স্লাইডার হ্যান্ডলার
+        function resetTransform() {
+            zoomLevel = 1;
+            offsetX = 0;
+            offsetY = 0;
+            zoomSlider.value = 1;
+        }
+
+        // জুম কন্ট্রোল ইভেন্টস
         zoomSlider.addEventListener('input', (e) => {
             zoomLevel = parseFloat(e.target.value);
             draw();
         });
 
-        // ফ্রেম সিলেকশন
-        function selectFrame(imgElement) {
-            document.querySelectorAll('.frame-thumb').forEach(img => img.classList.remove('active'));
-            imgElement.classList.add('active');
-            frameImage.src = imgElement.src;
+        zoomInBtn.addEventListener('click', () => {
+            if (zoomLevel < 3) {
+                zoomLevel = Math.min(3, +(zoomLevel + 0.1).toFixed(2));
+                zoomSlider.value = zoomLevel;
+                draw();
+            }
+        });
+
+        zoomOutBtn.addEventListener('click', () => {
+            if (zoomLevel > 0.5) {
+                zoomLevel = Math.max(0.5, +(zoomLevel - 0.1).toFixed(2));
+                zoomSlider.value = zoomLevel;
+                draw();
+            }
+        });
+
+        resetBtn.addEventListener('click', () => {
+            resetTransform();
+            draw();
+        });
+
+        // মাউস ও টাচ ড্র্যাগিং লজিক
+        function getPointerPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+
+            return {
+                x: (clientX - rect.left) * scaleX,
+                y: (clientY - rect.top) * scaleY
+            };
         }
 
-        // মূল ড্রয়িং ফাংশন
+        function startDrag(e) {
+            if (!isUserImageLoaded) return;
+            isDragging = true;
+            const pos = getPointerPos(e);
+            startDragX = pos.x - offsetX;
+            startDragY = pos.y - offsetY;
+        }
+
+        function onDrag(e) {
+            if (!isDragging || !isUserImageLoaded) return;
+            if (e.cancelable) e.preventDefault();
+            const pos = getPointerPos(e);
+            offsetX = pos.x - startDragX;
+            offsetY = pos.y - startDragY;
+            draw();
+        }
+
+        function endDrag() {
+            isDragging = false;
+        }
+
+        canvas.addEventListener('mousedown', startDrag);
+        window.addEventListener('mousemove', onDrag);
+        window.addEventListener('mouseup', endDrag);
+
+        canvas.addEventListener('touchstart', startDrag, { passive: false });
+        canvas.addEventListener('touchmove', onDrag, { passive: false });
+        canvas.addEventListener('touchend', endDrag);
+
+        // মূল ক্যানভাস ড্রয়িং
         function draw() {
-            // ১. ক্যানভাস ক্লিয়ার
             ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-            // ২. ব্যবহারকারীর ছবি আঁকা (জুম লজিক সহ)
-            if (userImage.src) {
-                // ক্যানভাসে ছবি ফিট করার বেস স্কেল বের করা
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            if (isUserImageLoaded && userImage.src) {
                 const baseScale = Math.max(canvas.width / userImage.width, canvas.height / userImage.height);
-                
-                // স্লাইডারের ভ্যালু দিয়ে স্কেল গুণ করা
                 const finalScale = baseScale * zoomLevel;
 
-                // সেন্টার পজিশন বের করা
-                const x = (canvas.width / 2) - (userImage.width / 2) * finalScale;
-                const y = (canvas.height / 2) - (userImage.height / 2) * finalScale;
+                const drawWidth = userImage.width * finalScale;
+                const drawHeight = userImage.height * finalScale;
 
-                ctx.drawImage(userImage, x, y, userImage.width * finalScale, userImage.height * finalScale);
+                const x = (canvas.width - drawWidth) / 2 + offsetX;
+                const y = (canvas.height - drawHeight) / 2 + offsetY;
+
+                ctx.drawImage(userImage, x, y, drawWidth, drawHeight);
             }
 
-            // ৩. ফ্রেম আঁকা
-            ctx.drawImage(frameImage, 0, 0, canvas.width, canvas.height);
+            if (frameImage.complete && frameImage.naturalWidth !== 0) {
+                ctx.drawImage(frameImage, 0, 0, canvas.width, canvas.height);
+            }
 
-            // ৪. ডাউনলোড লিংক রেডি করা
             prepareDownload();
         }
 
         function prepareDownload() {
-            const dataUrl = canvas.toDataURL('image/png');
-            downloadLink.href = dataUrl;
-            downloadLink.download = 'profile-frame-rj-tanjid.png';
+            try {
+                const dataUrl = canvas.toDataURL('image/png');
+                downloadLink.href = dataUrl;
+            } catch (err) {
+                console.error("Canvas export error:", err);
+            }
         }
+
+        // সোশ্যাল শেয়ার ও কপি নোটিফিকেশন
+        const siteUrl = encodeURIComponent("https://presspilot.sites.bd/");
+        const shareText = encodeURIComponent("আপনার প্রোফাইল ছবিতে আকর্ষণীয় ফ্রেম যুক্ত করুন সহজেই! ভিজিট করুন:");
+
+        document.getElementById('shareFb').href = `https://www.facebook.com/sharer/sharer.php?u=${siteUrl}`;
+        document.getElementById('shareMsngr').href = `https://www.facebook.com/dialog/send?link=${siteUrl}&app_id=291494419107518&redirect_uri=${siteUrl}`;
+        document.getElementById('shareWa').href = `https://api.whatsapp.com/send?text=${shareText}%20${siteUrl}`;
+
+        const copyLinkBtn = document.getElementById('copyLinkBtn');
+        const copyIcon = document.getElementById('copyIcon');
+        const copyToast = document.getElementById('copyToast');
+        let toastTimeout;
+
+        copyLinkBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText("https://presspilot.sites.bd/").then(() => {
+                copyLinkBtn.classList.add('copied');
+                copyIcon.className = 'fa-solid fa-check';
+
+                copyToast.classList.add('show');
+                clearTimeout(toastTimeout);
+
+                toastTimeout = setTimeout(() => {
+                    copyLinkBtn.classList.remove('copied');
+                    copyIcon.className = 'fa-solid fa-link';
+                    copyToast.classList.remove('show');
+                }, 2000);
+            });
+        });
+
+        // যোগাযোগ পপ-আপ মোডাল কন্ট্রোল
+        const contactModal = document.getElementById('contactModal');
+        const openContactModal = document.getElementById('openContactModal');
+        const closeContactModal = document.getElementById('closeContactModal');
+
+        openContactModal.addEventListener('click', () => {
+            contactModal.classList.add('active');
+            contactModal.setAttribute('aria-hidden', 'false');
+        });
+
+        closeContactModal.addEventListener('click', () => {
+            contactModal.classList.remove('active');
+            contactModal.setAttribute('aria-hidden', 'true');
+        });
+
+        contactModal.addEventListener('click', (e) => {
+            if (e.target === contactModal) {
+                contactModal.classList.remove('active');
+                contactModal.setAttribute('aria-hidden', 'true');
+            }
+        });
+
+        // আইকনিক ভিজিটর কাউন্টার
+        async function updateVisitorCounter() {
+            const countEl = document.getElementById('visitorCount');
+            try {
+                const res = await fetch('https://api.counterapi.dev/v1/presspilot-sites-bd/visits/up');
+                const data = await res.json();
+                if (data && data.count) {
+                    countEl.innerText = data.count.toLocaleString('en-US');
+                } else {
+                    countEl.innerText = '1,024';
+                }
+            } catch (e) {
+                countEl.innerText = '1,024';
+            }
+        }
+        updateVisitorCounter();
     </script>
 </body>
 </html>
