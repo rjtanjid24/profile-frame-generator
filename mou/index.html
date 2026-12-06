@@ -1,0 +1,2034 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFF9F5">
+  <title>শুভ জন্মদিন, মহুয়া মৌ</title>
+
+  <!-- Preload StarNews Fonts -->
+  <link rel="preload" href="https://starnews.com.bd/fonts/new/StarNews-Bold-V1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://starnews.com.bd/fonts/new/StarNews-SemiBold-V1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="https://starnews.com.bd/fonts/new/StarNews-Regular-V1.1.woff2" as="font" type="font/woff2" crossorigin>
+
+  <style>
+    /* ==========================================================================
+       1. FONT DECLARATIONS & CSS VARIABLES
+       ========================================================================== */
+    @font-face {
+      font-family: 'StarNews';
+      src: url('https://starnews.com.bd/fonts/new/StarNews-Regular-V1.1.woff2') format('woff2');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'StarNews';
+      src: url('https://starnews.com.bd/fonts/new/StarNews-SemiBold-V1.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'StarNews';
+      src: url('https://starnews.com.bd/fonts/new/StarNews-Bold-V1.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+      --cream: #FFF9F5;
+      --blush: #F8E8EC;
+      --dusty-rose: #D98B9B;
+      --lavender: #EAE5F5;
+      --burgundy: #783B52;
+      --burgundy-deep: #562337;
+      --gold: #D6B477;
+      --gold-light: #F6E6C2;
+      --ink: #49333D;
+      --white: #FFFFFF;
+      --alert-red: #B82942;
+      --paper-ink: #4a2b57;
+      --paper-rose: #c92a5b;
+      --font-primary: 'StarNews', system-ui, -apple-system, sans-serif;
+    }
+
+    /* ==========================================================================
+       2. GLOBAL RESET & RESPONSIVE VIEWPORT SHELL
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: var(--font-primary);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: var(--font-primary);
+      font-weight: 700;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 16%, rgba(217, 139, 155, 0.34) 0%, transparent 46%),
+        radial-gradient(circle at 88% 84%, rgba(214, 180, 119, 0.32) 0%, transparent 48%),
+        radial-gradient(circle at 84% 18%, rgba(234, 229, 245, 0.65) 0%, transparent 44%),
+        linear-gradient(155deg, #F7E3E9 0%, #FFF9F5 48%, #E6DFF5 100%);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea, select {
+      font-family: var(--font-primary);
+      font-weight: 700;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .viewport-shell {
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(8px, env(safe-area-inset-top, 0px))
+        max(10px, env(safe-area-inset-right, 0px))
+        max(8px, env(safe-area-inset-bottom, 0px))
+        max(10px, env(safe-area-inset-left, 0px));
+    }
+
+    .artboard-card {
+      position: relative;
+      width: 100%;
+      max-width: 410px;
+      height: 100%;
+      max-height: 810px;
+      border-radius: 29px;
+      background:
+        radial-gradient(circle at 18% 14%, rgba(217, 139, 155, 0.24) 0%, transparent 44%),
+        radial-gradient(circle at 86% 20%, rgba(234, 229, 245, 0.68) 0%, transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(214, 180, 119, 0.24) 0%, transparent 50%),
+        linear-gradient(180deg, #FFF7F2 0%, #FCEEF2 52%, #F3EEF9 100%);
+      border: 1.5px solid rgba(217, 139, 155, 0.45);
+      box-shadow:
+        0 26px 64px rgba(120, 59, 82, 0.18),
+        0 8px 20px rgba(73, 51, 61, 0.08),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      --u: 4px; /* fallback unit for the envelope and frame */
+    }
+
+    /* Scalable unit: the envelope and photo frame scale with the card size */
+    @supports (container-type: size) {
+      .artboard-card {
+        container-type: size;
+        --u: min(1cqw, 0.5cqh);
+      }
+    }
+
+    /* Richer Layered Background Shapes Inside Artboard */
+    .bg-shapes-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+    }
+
+    .bg-orb.orb-rose {
+      width: 190px;
+      height: 190px;
+      top: 58px;
+      left: -58px;
+      background: radial-gradient(circle at 35% 35%, rgba(217, 139, 155, 0.34), rgba(217, 139, 155, 0.04) 72%);
+    }
+
+    .bg-orb.orb-gold {
+      width: 170px;
+      height: 170px;
+      bottom: 84px;
+      right: -52px;
+      background: radial-gradient(circle at 40% 40%, rgba(214, 180, 119, 0.36), rgba(214, 180, 119, 0.04) 72%);
+    }
+
+    .bg-arch {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 46% 54% 58% 42% / 44% 38% 62% 56%;
+      top: 34%;
+      right: -76px;
+      background: linear-gradient(145deg, rgba(234, 229, 245, 0.58), rgba(248, 232, 236, 0.25));
+      border: 1px solid rgba(214, 180, 119, 0.22);
+      transform: rotate(-18deg);
+    }
+
+    .bg-ring {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      bottom: 136px;
+      left: -28px;
+      border: 6px solid rgba(217, 139, 155, 0.16);
+    }
+
+    /* ==========================================================================
+       3. TOP PROGRESS INDICATORS & SLIDE DECK ENGINE
+       ========================================================================== */
+    .top-bar {
+      position: relative;
+      z-index: 20;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 18px 6px;
+    }
+
+    .progress-steps {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(214, 180, 119, 0.45);
+      box-shadow: 0 4px 12px rgba(120, 59, 82, 0.08);
+    }
+
+    .step-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(120, 59, 82, 0.22);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease;
+    }
+
+    .step-dot.is-active {
+      width: 24px;
+      background: linear-gradient(90deg, var(--burgundy), #A8385B);
+    }
+
+    .slide-deck {
+      position: relative;
+      z-index: 2;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 4px 16px 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(26px) scale(0.985);
+      pointer-events: none;
+      transition:
+        opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0.45s;
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+      z-index: 5;
+    }
+
+    .slide.is-exiting {
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(-26px) scale(0.985);
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       4. FLOATING ALERT NOTIFICATION (SLIDE 1 LOCKED STATE)
+       ========================================================================== */
+    .floating-alert {
+      position: absolute;
+      top: 52px;
+      left: 50%;
+      z-index: 50;
+      width: calc(100% - 36px);
+      max-width: 340px;
+      padding: 11px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #C72C48 0%, var(--burgundy) 100%);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 14px 30px rgba(120, 59, 82, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-size: clamp(0.84rem, 3.6vw, 0.94rem);
+      font-weight: 700;
+      text-align: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, -14px) scale(0.95);
+      transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .floating-alert.is-visible {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    .floating-alert svg {
+      flex: 0 0 auto;
+    }
+
+    /* ==========================================================================
+       5. SLIDE 1: PARTY DECORATIONS, COUNTDOWN & 3D DOTTED RED GIFT BOX
+       ========================================================================== */
+    .bunting-header {
+      position: relative;
+      width: calc(100% + 32px);
+      margin: -4px -16px 0;
+      height: 66px;
+      flex: 0 0 auto;
+      pointer-events: none;
+      animation: gentleSway 4.8s ease-in-out infinite alternate;
+      transform-origin: top center;
+    }
+
+    .bunting-header svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes gentleSway {
+      0% { transform: rotate(-1.2deg) translateY(0); }
+      100% { transform: rotate(1.2deg) translateY(3px); }
+    }
+
+    .slide1-center {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 2.2vh, 20px);
+    }
+
+    .countdown-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .countdown-grid {
+      width: 100%;
+      max-width: 336px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .time-tile {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF5F7 100%);
+      border: 1.5px solid rgba(214, 180, 119, 0.65);
+      border-radius: 16px;
+      padding: 8px 4px 6px;
+      text-align: center;
+      box-shadow:
+        0 8px 18px rgba(120, 59, 82, 0.1),
+        inset 0 1px 0 var(--white);
+    }
+
+    .time-num {
+      display: block;
+      font-size: clamp(1.3rem, 5.8vw, 1.65rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--burgundy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-num.tick-pop {
+      animation: numFlip 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes numFlip {
+      0% { transform: translateY(-4px) scale(0.92); opacity: 0.65; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .time-label {
+      display: block;
+      margin-top: 2px;
+      font-size: clamp(0.72rem, 3vw, 0.8rem);
+      font-weight: 700;
+      color: #9A4863;
+    }
+
+    .ready-banner {
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--burgundy) 0%, #A9304B 100%);
+      color: var(--white);
+      border: 1.5px solid var(--gold);
+      font-size: clamp(1.15rem, 5vw, 1.4rem);
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(120, 59, 82, 0.25);
+      animation: readyPulse 1.8s ease-in-out infinite alternate;
+    }
+
+    @keyframes readyPulse {
+      from { transform: scale(0.97); box-shadow: 0 8px 20px rgba(120, 59, 82, 0.22); }
+      to { transform: scale(1.04); box-shadow: 0 12px 28px rgba(214, 180, 119, 0.48); }
+    }
+
+    /* 3D Isometric Dotted Red Gift Box with Gold Ribbon & Bow */
+    .gift-stage {
+      position: relative;
+      width: clamp(196px, 52vw, 232px);
+      height: clamp(188px, 50vw, 224px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .gift-aura {
+      position: absolute;
+      inset: 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(214, 180, 119, 0.45) 0%, rgba(217, 139, 155, 0.25) 50%, transparent 74%);
+      filter: blur(10px);
+      animation: auraBreath 3s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes auraBreath {
+      from { transform: scale(0.92); opacity: 0.72; }
+      to { transform: scale(1.12); opacity: 1; }
+    }
+
+    .gift-svg-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 16px 24px rgba(86, 35, 55, 0.24));
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gift-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .gift-stage:hover .gift-svg-wrap {
+      transform: translateY(-4px) scale(1.025);
+    }
+
+    .gift-stage:active .gift-svg-wrap {
+      transform: scale(0.97);
+    }
+
+    .gift-stage.is-unlocked .gift-svg-wrap {
+      animation: boxReadyBounce 1.6s ease-in-out infinite;
+    }
+
+    @keyframes boxReadyBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25% { transform: translateY(-6px) rotate(-1.5deg); }
+      50% { transform: translateY(0) rotate(1.5deg); }
+      75% { transform: translateY(-3px) rotate(-0.8deg); }
+    }
+
+    .open-prompt {
+      margin: 0;
+      padding: 8px 24px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF2F5 100%);
+      border: 1.5px solid rgba(214, 180, 119, 0.65);
+      color: var(--burgundy);
+      font-size: clamp(1.02rem, 4.4vw, 1.18rem);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: 0 8px 18px rgba(120, 59, 82, 0.12);
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .open-prompt:hover {
+      background: var(--white);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       6. SLIDE 2: KRAFT ENVELOPE, CREAM LETTER PAPER & BLOOMING RONGON
+       ========================================================================== */
+    .slide-2 {
+      background:
+        radial-gradient(circle at 18% 18%, rgba(217, 139, 155, 0.26) 0%, transparent 46%),
+        radial-gradient(circle at 84% 76%, rgba(214, 180, 119, 0.24) 0%, transparent 48%),
+        linear-gradient(180deg, #FBF4F0 0%, #F7E8EC 55%, #ECE6F6 100%);
+    }
+
+    .ambient-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .petal-speck {
+      position: absolute;
+      width: 10px;
+      height: 7px;
+      border-radius: 60% 40% 60% 40%;
+      background: rgba(214, 34, 70, 0.24);
+      animation: floatSpeck var(--dur, 9s) ease-in-out infinite var(--del, 0s);
+    }
+
+    @keyframes floatSpeck {
+      0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.35; }
+      50% { transform: translateY(-14px) rotate(28deg); opacity: 0.75; }
+    }
+
+    .slide2-layout {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .env-scene {
+      position: relative;
+      width: calc(var(--u) * 86);
+      height: calc(var(--u) * 112);
+      flex: none;
+      margin-top: calc(var(--u) * 1);
+    }
+
+    .env-ground {
+      position: absolute;
+      left: calc(var(--u) * 8);
+      right: calc(var(--u) * 8);
+      bottom: calc(var(--u) * -2.2);
+      height: calc(var(--u) * 5);
+      border-radius: 50%;
+      background: radial-gradient(rgba(86, 50, 12, 0.3), transparent 70%);
+      z-index: 0;
+    }
+
+    /* Envelope interior (back panel) */
+    .env-back {
+      position: absolute;
+      left: calc(var(--u) * 5);
+      right: calc(var(--u) * 5);
+      bottom: 0;
+      height: calc(var(--u) * 46);
+      background: linear-gradient(180deg, #b98c38 0%, #a37426 100%);
+      border-radius: calc(var(--u) * 1.4);
+      z-index: 1;
+    }
+
+    /* Opened flap, khaki edge with a patterned rose liner */
+    .env-open-flap {
+      position: absolute;
+      left: calc(var(--u) * 5);
+      right: calc(var(--u) * 5);
+      bottom: calc(var(--u) * 45.4);
+      height: calc(var(--u) * 25);
+      background: linear-gradient(180deg, #e8c677 0%, #d1a64f 100%);
+      clip-path: polygon(0 100%, 50% 0, 100% 100%);
+      z-index: 1;
+    }
+
+    .env-open-flap::before {
+      content: "";
+      position: absolute;
+      left: calc(var(--u) * 2.6);
+      right: calc(var(--u) * 2.6);
+      top: calc(var(--u) * 1.5);
+      bottom: 0;
+      background:
+        radial-gradient(circle, rgba(255, 255, 255, 0.42) 1.1px, transparent 1.6px) 0 0 / calc(var(--u) * 3) calc(var(--u) * 3),
+        linear-gradient(180deg, #d4325f 0%, #a62350 100%);
+      clip-path: polygon(0 100%, 50% 3%, 100% 100%);
+    }
+
+    /* Cream letter paper, tilted out of the envelope */
+    .env-letter {
+      position: absolute;
+      left: 52%;
+      bottom: calc(var(--u) * 24);
+      width: calc(var(--u) * 66);
+      height: calc(var(--u) * 84);
+      transform: translateX(-50%) rotate(6deg);
+      transform-origin: 30% 100%;
+      z-index: 2;
+      background: linear-gradient(180deg, #fffef9 0%, #faf4e6 100%);
+      border: 1px solid #dfd0b0;
+      border-top: calc(var(--u) * 1) solid #e9a3bb;
+      border-radius: calc(var(--u) * 1.5);
+      box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) rgba(80, 55, 15, 0.18);
+      padding: calc(var(--u) * 3.2) calc(var(--u) * 3.6) calc(var(--u) * 23);
+      display: flex;
+      flex-direction: column;
+      animation: letterBob 4.2s ease-in-out infinite;
+    }
+
+    @keyframes letterBob {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 calc(var(--u) * -1.1); }
+    }
+
+    .pad-text {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+      font-size: calc(var(--u) * 3.25);
+      line-height: 1.38;
+      font-weight: 700;
+      color: var(--paper-ink);
+    }
+
+    .pad-text p { margin: 0.45em 0 0; }
+    .pad-text p:first-child {
+      margin-top: 0;
+      font-size: 1.2em;
+      font-weight: 700;
+      color: var(--paper-rose);
+    }
+    .pad-text p:last-child { color: #b0245a; }
+
+    /* Kraft front panel with airmail border, stamp, postmark and address */
+    .env-front {
+      position: absolute;
+      left: calc(var(--u) * 5);
+      right: calc(var(--u) * 5);
+      bottom: 0;
+      height: calc(var(--u) * 46);
+      z-index: 3;
+      overflow: hidden;
+      border-radius: 0 0 calc(var(--u) * 1.4) calc(var(--u) * 1.4);
+      border-top: 1px solid rgba(120, 80, 20, 0.45);
+      border-style: solid;
+      border-width: 1px calc(var(--u) * 1.3) calc(var(--u) * 1.3) calc(var(--u) * 1.3);
+      border-image: repeating-linear-gradient(
+        135deg,
+        #d62d4a 0 calc(var(--u) * 2.2),
+        #fffdf6 calc(var(--u) * 2.2) calc(var(--u) * 4.4),
+        #2b5fbf calc(var(--u) * 4.4) calc(var(--u) * 6.6),
+        #fffdf6 calc(var(--u) * 6.6) calc(var(--u) * 8.8)
+      ) 1;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.14) 0, transparent 40%),
+        repeating-linear-gradient(0deg, rgba(120, 80, 20, 0.04) 0 1px, transparent 1px 3px),
+        linear-gradient(165deg, #e6c375 0%, #d8ae58 55%, #c99c44 100%);
+      box-shadow: inset 0 calc(var(--u) * 1.8) calc(var(--u) * 2.6) rgba(70, 44, 10, 0.3);
+    }
+
+    .env-head {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: calc(var(--u) * 3.2) calc(var(--u) * 2.4) 0;
+    }
+
+    .env-title strong {
+      display: block;
+      font-size: calc(var(--u) * 3);
+      font-weight: 700;
+      color: #7a1c1c;
+      line-height: 1.2;
+    }
+
+    .env-title span {
+      display: block;
+      font-size: calc(var(--u) * 1.9);
+      font-weight: 700;
+      color: #4a3214;
+      opacity: 0.82;
+      letter-spacing: 0.06em;
+    }
+
+    .env-stamp-box {
+      display: flex;
+      align-items: center;
+      gap: calc(var(--u) * 0.6);
+    }
+
+    .env-postmark {
+      width: calc(var(--u) * 9.4);
+      height: calc(var(--u) * 9.4);
+      border-radius: 50%;
+      border: 1.5px dashed rgba(90, 45, 20, 0.55);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font-size: calc(var(--u) * 1.5);
+      line-height: 1.15;
+      color: rgba(85, 40, 18, 0.72);
+      transform: rotate(-14deg);
+      margin-right: calc(var(--u) * -2);
+    }
+
+    .env-stamp {
+      width: calc(var(--u) * 9.6);
+      height: calc(var(--u) * 11.4);
+      background: #fff8eb;
+      border: 2px dotted #9e3b2b;
+      padding: calc(var(--u) * 0.6);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      transform: rotate(2.5deg);
+    }
+
+    .env-stamp .st-top { font-size: calc(var(--u) * 1.45); font-weight: 700; color: #1b6b3a; line-height: 1; }
+    .env-stamp .st-art {
+      width: 100%;
+      flex: 1;
+      margin: calc(var(--u) * 0.3) 0;
+      border-radius: 2px;
+      background: linear-gradient(135deg, #1b6b3a 0 55%, #d63333 55% 100%);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: calc(var(--u) * 2.6);
+    }
+    .env-stamp .st-val { font-size: calc(var(--u) * 1.55); font-weight: 700; color: #7a1c1c; line-height: 1; }
+
+    .env-address {
+      position: relative;
+      z-index: 4;
+      margin: calc(var(--u) * 3.4) auto 0 calc(var(--u) * 2.6);
+      width: 60%;
+      font-size: calc(var(--u) * 2.5);
+      line-height: 1.4;
+      color: #4b3010;
+    }
+
+    .env-address div {
+      border-bottom: 1px dashed rgba(110, 70, 20, 0.5);
+      padding: calc(var(--u) * 0.5) 0;
+    }
+
+    .env-heart {
+      position: absolute;
+      right: calc(var(--u) * 4);
+      bottom: calc(var(--u) * 3.2);
+      z-index: 4;
+      width: calc(var(--u) * 8.4);
+      height: calc(var(--u) * 8.4);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: calc(var(--u) * 4.2);
+      background: radial-gradient(circle at 35% 30%, #ef4a6e, #a81e40);
+      box-shadow: 0 calc(var(--u) * 0.8) calc(var(--u) * 1.6) rgba(100, 15, 35, 0.4), inset 0 1px 1px rgba(255, 190, 200, 0.6);
+      transform: rotate(-8deg);
+    }
+
+    /* Blooming Rongon Flower Interaction */
+    .rongon-area {
+      position: relative;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .rongon-btn {
+      position: relative;
+      width: clamp(104px, 26vw, 124px);
+      height: clamp(104px, 26vw, 124px);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 10px 18px rgba(120, 59, 82, 0.22));
+      animation: rongonIdleBloom 3.4s ease-in-out infinite alternate;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .rongon-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .rongon-btn.is-blooming {
+      animation: none;
+      transform: scale(1.24) rotate(8deg);
+    }
+
+    @keyframes rongonIdleBloom {
+      0% { transform: scale(0.96) rotate(-2deg); }
+      100% { transform: scale(1.04) rotate(2deg); }
+    }
+
+    .rongon-btn svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .released-petal {
+      position: absolute;
+      width: 11px;
+      height: 7px;
+      border-radius: 60% 40% 60% 40%;
+      background: linear-gradient(135deg, #F04E6E, #B81D3D);
+      pointer-events: none;
+      opacity: 0;
+      animation: petalScatter 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes petalScatter {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.7) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.1) rotate(var(--rot));
+      }
+    }
+
+    .flower-prompt {
+      margin: 0;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF2F5 100%);
+      border: 1.5px solid rgba(214, 180, 119, 0.65);
+      color: var(--burgundy);
+      font-size: clamp(0.84rem, 3.6vw, 0.95rem);
+      font-weight: 700;
+      box-shadow: 0 6px 14px rgba(120, 59, 82, 0.1);
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       7. SLIDE 3: TAPED PHOTO FRAME, SLIDESHOW & TYPEWRITER WISHES
+       ========================================================================== */
+    .slide-3 {
+      background:
+        radial-gradient(circle at 50% 18%, rgba(217, 139, 155, 0.24) 0%, transparent 50%),
+        radial-gradient(circle at 82% 85%, rgba(214, 180, 119, 0.24) 0%, transparent 50%),
+        linear-gradient(180deg, #FFF8F4 0%, #F7E8EE 55%, #ECE6F6 100%);
+    }
+
+    .scrapbook-layout {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-evenly;
+      gap: 7px;
+      padding-top: 2px;
+    }
+
+    .frame-wrap {
+      position: relative;
+      flex: none;
+      margin-top: calc(var(--u) * 2.4);
+    }
+
+    .frame {
+      position: relative;
+      width: calc(var(--u) * 52);
+      height: calc(var(--u) * 62);
+      padding: calc(var(--u) * 2.4) calc(var(--u) * 2.4) calc(var(--u) * 7.2);
+      background: linear-gradient(180deg, #fffdf9, #fff6ea);
+      border: calc(var(--u) * 1.3) solid #d99b66;
+      border-radius: calc(var(--u) * 2);
+      box-shadow:
+        0 calc(var(--u) * 2) calc(var(--u) * 4.5) rgba(110, 50, 70, 0.22),
+        inset 0 0 0 2px #f5dcc0;
+      transform: rotate(-1.5deg);
+    }
+
+    .frame .inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #ffe3ef;
+      border: 1.5px solid #e6c39c;
+    }
+
+    .frame-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(var(--u) * 1.2);
+      text-align: center;
+      font-size: calc(var(--u) * 3.2);
+      font-weight: 700;
+      color: #b8326a;
+    }
+
+    .paper-tape {
+      position: absolute;
+      height: calc(var(--u) * 4.6);
+      z-index: 5;
+      pointer-events: none;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.14);
+      opacity: 0.92;
+    }
+
+    .paper-tape.tl {
+      top: calc(var(--u) * -2);
+      left: calc(var(--u) * -4);
+      width: calc(var(--u) * 17.5);
+      transform: rotate(-34deg);
+      background: repeating-linear-gradient(45deg, rgba(255, 138, 178, 0.88) 0 6px, rgba(255, 194, 217, 0.88) 6px 12px);
+    }
+
+    .paper-tape.tr {
+      top: calc(var(--u) * -2);
+      right: calc(var(--u) * -4);
+      width: calc(var(--u) * 17.5);
+      transform: rotate(34deg);
+      background: repeating-linear-gradient(-45deg, rgba(130, 215, 190, 0.88) 0 6px, rgba(195, 242, 226, 0.88) 6px 12px);
+    }
+
+    .paper-tape.bm {
+      bottom: calc(var(--u) * -2);
+      left: 50%;
+      width: calc(var(--u) * 20);
+      transform: translateX(-50%) rotate(2deg);
+      background: repeating-linear-gradient(90deg, rgba(255, 215, 105, 0.9) 0 7px, rgba(255, 238, 175, 0.9) 7px 14px);
+    }
+
+    .deco {
+      position: absolute;
+      line-height: 1;
+      font-weight: 700;
+      animation: twinkle 2.2s ease-in-out infinite;
+      z-index: 4;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { scale: 0.85; opacity: 0.75; }
+      50% { scale: 1.22; opacity: 1; }
+    }
+
+    .photo-viewport {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--blush) 0%, var(--lavender) 100%);
+    }
+
+    .photo-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      opacity: 0;
+      transition: opacity 1.1s ease-in-out;
+      pointer-events: none;
+    }
+
+    .photo-slide.is-visible {
+      opacity: 1;
+    }
+
+    .photo-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+      color: var(--burgundy);
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.88) 0%, transparent 65%),
+        linear-gradient(160deg, var(--blush) 0%, var(--lavender) 100%);
+    }
+
+    .photo-fallback span {
+      font-size: 0.82rem;
+      line-height: 1.4;
+      margin-top: 6px;
+    }
+
+    .finale-heading {
+      margin: 1px 0 0;
+      font-size: clamp(1.36rem, 6vw, 1.72rem);
+      font-weight: 700;
+      line-height: 1.24;
+      color: var(--burgundy);
+      letter-spacing: 0.01em;
+      text-align: center;
+    }
+
+    .wishes-container {
+      flex: 0 1 auto;
+      width: 100%;
+      min-height: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 245, 248, 0.88) 100%);
+      border: 1.5px solid rgba(214, 180, 119, 0.55);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 8px 20px rgba(120, 59, 82, 0.09);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .wish-line {
+      margin: 0;
+      font-size: clamp(0.78rem, 3.3vw, 0.9rem);
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--paper-ink);
+      text-align: center;
+      min-height: 1.25em;
+    }
+
+    .wish-line:last-child {
+      color: var(--paper-rose);
+    }
+
+    .type-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 0.95em;
+      margin-left: 2px;
+      vertical-align: -2px;
+      background: var(--burgundy);
+      animation: cursorBlink 0.75s step-end infinite;
+    }
+
+    @keyframes cursorBlink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* ==========================================================================
+       8. DOCKED BOTTOM CONTROLS (HOME & MUSIC ONLY)
+       ========================================================================== */
+    .bottom-dock {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 12px;
+      z-index: 30;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .dock-btn {
+      pointer-events: auto;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(214, 180, 119, 0.55);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF3F6 100%);
+      color: var(--burgundy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(120, 59, 82, 0.14);
+      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .dock-btn:hover {
+      transform: scale(1.07);
+    }
+
+    .dock-btn:active {
+      transform: scale(0.95);
+    }
+
+    .dock-btn.is-playing {
+      background: linear-gradient(135deg, var(--burgundy) 0%, #A9304B 100%);
+      color: var(--white);
+      border-color: var(--gold);
+      animation: musicPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes musicPulse {
+      0%, 100% { box-shadow: 0 6px 16px rgba(120, 59, 82, 0.18); }
+      50% { box-shadow: 0 0 0 6px rgba(217, 139, 155, 0.24), 0 6px 16px rgba(120, 59, 82, 0.26); }
+    }
+
+    button:focus-visible {
+      outline: 2.5px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* ==========================================================================
+       9. SMALL SCREEN HEIGHT ADAPTATIONS & REDUCED MOTION
+       ========================================================================== */
+    @media (max-height: 670px) {
+      .bunting-header { height: 48px; }
+      .gift-stage { width: 158px; height: 152px; }
+      .rongon-btn { width: 92px; height: 92px; }
+      .wishes-container { padding: 8px 11px; gap: 4px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="viewport-shell">
+    <main class="artboard-card" role="application" aria-label="মহুয়া মৌ-এর জন্মদিনের শুভেচ্ছা">
+
+      <!-- Decorative Background Shapes -->
+      <div class="bg-shapes-layer" aria-hidden="true">
+        <span class="bg-orb orb-rose"></span>
+        <span class="bg-orb orb-gold"></span>
+        <span class="bg-arch"></span>
+        <span class="bg-ring"></span>
+      </div>
+
+      <!-- Top 3-Step Progress Indicator -->
+      <header class="top-bar">
+        <div class="progress-steps" aria-hidden="true">
+          <span class="step-dot is-active" data-step="0"></span>
+          <span class="step-dot" data-step="1"></span>
+          <span class="step-dot" data-step="2"></span>
+        </div>
+      </header>
+
+      <!-- Floating Alert for Locked Gift Box -->
+      <div class="floating-alert" id="lockAlert" role="alert" aria-live="assertive">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span>এখনো সময় হয়নি। অপেক্ষা কর। ❤️</span>
+      </div>
+
+      <!-- 3-Slide Interactive Deck -->
+      <div class="slide-deck">
+
+        <!-- ================================================================
+             SLIDE 1: THE BIRTHDAY GIFT BOX
+             ================================================================ -->
+        <section class="slide slide-1 is-active" data-slide="0" aria-hidden="false">
+          <!-- Hanging Party Decorations -->
+          <div class="bunting-header" aria-hidden="true">
+            <svg viewBox="0 0 410 72" preserveAspectRatio="none">
+              <path d="M 38 14 Q 32 36 42 56" stroke="#D6B477" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <path d="M 372 14 Q 378 36 368 56" stroke="#D6B477" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <path d="M 205 26 Q 200 44 207 60" stroke="#D98B9B" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <path d="M -8 6 Q 205 38 418 6" stroke="#783B52" stroke-width="2" fill="none"/>
+              <polygon points="22,12 48,16 32,38" fill="#D98B9B"/>
+              <polygon points="64,18 92,21 76,44" fill="#D6B477"/>
+              <polygon points="108,22 138,24 121,48" fill="#783B52"/>
+              <polygon points="154,25 184,26 168,50" fill="#EAE5F5" stroke="#D98B9B" stroke-width="1"/>
+              <polygon points="200,26 230,26 215,50" fill="#D98B9B"/>
+              <polygon points="246,25 276,24 262,48" fill="#D6B477"/>
+              <polygon points="292,22 322,19 309,44" fill="#783B52"/>
+              <polygon points="338,17 366,13 354,38" fill="#EAE5F5" stroke="#D98B9B" stroke-width="1"/>
+            </svg>
+          </div>
+
+          <div class="slide1-center">
+            <!-- Real-time Countdown / Ready Banner -->
+            <div class="countdown-wrap">
+              <div class="countdown-grid" id="countdownGrid" aria-label="জন্মদিনের কাউন্টডাউন">
+                <div class="time-tile">
+                  <span class="time-num" id="cdDays">০০</span>
+                  <span class="time-label">দিন</span>
+                </div>
+                <div class="time-tile">
+                  <span class="time-num" id="cdHours">০০</span>
+                  <span class="time-label">ঘণ্টা</span>
+                </div>
+                <div class="time-tile">
+                  <span class="time-num" id="cdMinutes">০০</span>
+                  <span class="time-label">মিনিট</span>
+                </div>
+                <div class="time-tile">
+                  <span class="time-num" id="cdSeconds">০০</span>
+                  <span class="time-label">সেকেন্ড</span>
+                </div>
+              </div>
+              <div class="ready-banner" id="readyBanner" hidden>এখনই সময়!</div>
+            </div>
+
+            <!-- 3D Dotted Red Gift Box with Gold Ribbon & Bow -->
+            <button class="gift-stage" id="giftBoxBtn" type="button" aria-label="বাক্সটি খুলো">
+              <div class="gift-aura" aria-hidden="true"></div>
+              <div class="gift-svg-wrap" aria-hidden="true">
+                <svg viewBox="0 0 240 230">
+                  <defs>
+                    <linearGradient id="boxLeftGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#E23856"/>
+                      <stop offset="55%" stop-color="#C31E3C"/>
+                      <stop offset="100%" stop-color="#8C1027"/>
+                    </linearGradient>
+                    <linearGradient id="boxRightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#B81936"/>
+                      <stop offset="65%" stop-color="#941129"/>
+                      <stop offset="100%" stop-color="#6B0A1B"/>
+                    </linearGradient>
+                    <linearGradient id="lidTopGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#F24B68"/>
+                      <stop offset="55%" stop-color="#CE2342"/>
+                      <stop offset="100%" stop-color="#9E152E"/>
+                    </linearGradient>
+                    <linearGradient id="goldRibbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#F7E4B2"/>
+                      <stop offset="45%" stop-color="#DFB86B"/>
+                      <stop offset="100%" stop-color="#9E7732"/>
+                    </linearGradient>
+                    <linearGradient id="goldBowLight" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#FFF2D1"/>
+                      <stop offset="50%" stop-color="#E5C073"/>
+                      <stop offset="100%" stop-color="#A88038"/>
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Floor Shadow -->
+                  <ellipse cx="120" cy="204" rx="76" ry="18" fill="rgba(86, 35, 55, 0.24)"/>
+
+                  <!-- Lower Box Left Face -->
+                  <polygon points="48,104 116,138 116,200 48,166" fill="url(#boxLeftGrad)"/>
+                  <!-- Lower Box Right Face -->
+                  <polygon points="116,138 188,104 188,166 116,200" fill="url(#boxRightGrad)"/>
+
+                  <!-- Polka Dots on Lower Box -->
+                  <g fill="#F6D592" opacity="0.82">
+                    <circle cx="60" cy="124" r="2.2"/><circle cx="78" cy="133" r="2.2"/><circle cx="96" cy="142" r="2.2"/>
+                    <circle cx="62" cy="146" r="2.2"/><circle cx="80" cy="155" r="2.2"/><circle cx="98" cy="164" r="2.2"/>
+                    <circle cx="64" cy="167" r="2.2"/><circle cx="82" cy="176" r="2.2"/><circle cx="100" cy="185" r="2.2"/>
+                    <circle cx="136" cy="142" r="2.2"/><circle cx="154" cy="133" r="2.2"/><circle cx="172" cy="124" r="2.2"/>
+                    <circle cx="138" cy="164" r="2.2"/><circle cx="156" cy="155" r="2.2"/><circle cx="174" cy="146" r="2.2"/>
+                    <circle cx="140" cy="185" r="2.2"/><circle cx="158" cy="176" r="2.2"/><circle cx="176" cy="167" r="2.2"/>
+                  </g>
+
+                  <!-- Vertical Ribbons on Lower Box -->
+                  <polygon points="74,117 90,125 90,187 74,179" fill="url(#goldRibbonGrad)"/>
+                  <polygon points="150,122 166,114 166,176 150,184" fill="url(#goldRibbonGrad)"/>
+
+                  <!-- Lid Left & Right Skirts -->
+                  <polygon points="40,78 116,115 116,135 40,98" fill="url(#boxLeftGrad)"/>
+                  <polygon points="116,115 196,78 196,98 116,135" fill="url(#boxRightGrad)"/>
+
+                  <!-- Lid Top Diamond Face -->
+                  <polygon points="116,44 196,78 116,115 40,78" fill="url(#lidTopGrad)"/>
+
+                  <!-- Polka Dots on Lid -->
+                  <g fill="#F8E0AD" opacity="0.88">
+                    <circle cx="72" cy="76" r="2"/><circle cx="92" cy="66" r="2"/><circle cx="114" cy="56" r="2"/>
+                    <circle cx="94" cy="86" r="2"/><circle cx="116" cy="96" r="2"/><circle cx="138" cy="86" r="2"/>
+                    <circle cx="136" cy="64" r="2"/><circle cx="158" cy="74" r="2"/><circle cx="164" cy="94" r="2"/>
+                    <circle cx="62" cy="96" r="2"/><circle cx="84" cy="107" r="2"/><circle cx="148" cy="107" r="2"/>
+                  </g>
+
+                  <!-- Crossed Gold Ribbons on Lid Top & Skirts -->
+                  <polygon points="68,66 84,59 168,94 152,101" fill="url(#goldRibbonGrad)"/>
+                  <polygon points="154,60 170,67 84,102 68,95" fill="url(#goldRibbonGrad)"/>
+                  <polygon points="74,94 90,102 90,122 74,114" fill="url(#goldRibbonGrad)"/>
+                  <polygon points="150,99 166,91 166,111 150,119" fill="url(#goldRibbonGrad)"/>
+
+                  <!-- Rich Multi-Loop Gold Ribbon Bow on Top -->
+                  <g>
+                    <path d="M114,76 C84,64 62,42 78,28 C92,16 112,46 118,72 Z" fill="url(#goldBowLight)" stroke="#9C7530" stroke-width="1.2"/>
+                    <path d="M122,76 C152,64 176,42 158,28 C144,16 124,46 118,72 Z" fill="url(#goldBowLight)" stroke="#9C7530" stroke-width="1.2"/>
+                    <path d="M112,78 C78,80 56,66 68,52 C80,40 104,60 116,75 Z" fill="url(#goldRibbonGrad)"/>
+                    <path d="M124,78 C158,80 180,66 168,52 C156,40 132,60 120,75 Z" fill="url(#goldRibbonGrad)"/>
+                    <path d="M114,76 L92,98 L104,102 L118,80 Z" fill="#C49A4C"/>
+                    <path d="M122,76 L146,98 L134,102 L118,80 Z" fill="#B68C3F"/>
+                    <ellipse cx="118" cy="76" rx="11" ry="9" fill="url(#goldBowLight)" stroke="#8E6826" stroke-width="1.2"/>
+                  </g>
+                </svg>
+              </div>
+            </button>
+
+            <!-- Inviting Prompt Below Gift Box -->
+            <button class="open-prompt" id="openPromptBtn" type="button">বাক্সটি খুলো</button>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 2: THE BIRTHDAY LETTER & BLOOMING RONGON FLOWER
+             ================================================================ -->
+        <section class="slide slide-2" data-slide="1" aria-hidden="true">
+          <div class="ambient-particles" aria-hidden="true">
+            <span class="petal-speck" style="top: 12%; left: 10%; --dur: 8s; --del: 0s;"></span>
+            <span class="petal-speck" style="top: 22%; right: 12%; --dur: 10s; --del: 2s;"></span>
+            <span class="petal-speck" style="top: 66%; left: 8%; --dur: 9s; --del: 1s;"></span>
+            <span class="petal-speck" style="top: 74%; right: 10%; --dur: 11s; --del: 3s;"></span>
+          </div>
+
+          <div class="slide2-layout">
+            <!-- Kraft Envelope with Tilted Cream Letter -->
+            <div class="env-scene">
+              <div class="env-ground" aria-hidden="true"></div>
+              <div class="env-open-flap" aria-hidden="true"></div>
+              <div class="env-back" aria-hidden="true"></div>
+
+              <article class="env-letter" aria-label="জন্মদিনের চিঠি">
+                <div class="pad-text" id="padText">
+                  <p>শুভ জন্মদিন! 🌸</p>
+                  <p>তোমার জীবনের প্রতিটি নতুন দিন হয়ে উঠুক সুন্দর, আনন্দময় ও সম্ভাবনাময়। সুন্দরের পথে এগিয়ে যাও আত্মবিশ্বাস আর সাহস নিয়ে। জীবনে আসুক অনেক ভালো মুহূর্ত, সাফল্য আর অনাবিল হাসি। নিজের মতো করে সুন্দর থেকো, ভালো থেকো। বাবা-মায়ের খেয়াল রেখো।</p>
+                  <p>তোমার আগামী দিনগুলো হোক আরও রঙিন ও সুন্দর। জন্মদিনের অনেক অনেক শুভেচ্ছা ও শুভকামনা! ❤️</p>
+                </div>
+              </article>
+
+              <div class="env-front" aria-hidden="true">
+                <div class="env-head">
+                  <div class="env-title">
+                    <strong>বাংলাদেশ ডাক বিভাগ</strong>
+                    <span>BANGLADESH POST</span>
+                  </div>
+                  <div class="env-stamp-box">
+                    <div class="env-postmark">ডাকঘর<br>৯ ডিসে<br>২০২৬</div>
+                    <div class="env-stamp">
+                      <span class="st-top">বাংলাদেশ</span>
+                      <span class="st-art">🌸</span>
+                      <span class="st-val">৫ টাকা</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="env-address">
+                  <div><strong>প্রাপক:</strong> মহুয়া মৌ</div>
+                  <div><strong>বিষয়:</strong> জন্মদিনের শুভেচ্ছা</div>
+                </div>
+                <div class="env-heart">♥</div>
+              </div>
+            </div>
+
+            <!-- Interactive Blooming Rongon (Ixora) Flower -->
+            <div class="rongon-area" id="rongonArea">
+              <button class="rongon-btn" id="rongonBtn" type="button" aria-label="এবার ফুল ছুঁয়ে দাও">
+                <svg viewBox="0 0 200 200" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="rongonPetalGrad" cx="35%" cy="35%" r="70%">
+                      <stop offset="0%" stop-color="#FF6B86"/>
+                      <stop offset="55%" stop-color="#D62246"/>
+                      <stop offset="100%" stop-color="#8A112B"/>
+                    </radialGradient>
+                    <linearGradient id="rongonLeafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#5C8D3E"/>
+                      <stop offset="100%" stop-color="#2D5A27"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M 100 112 Q 97 154 106 192" stroke="#3B6E32" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                  <path d="M 101 148 Q 58 136 44 160 Q 74 170 101 148 Z" fill="url(#rongonLeafGrad)"/>
+                  <path d="M 102 160 Q 144 148 158 172 Q 128 182 102 160 Z" fill="url(#rongonLeafGrad)"/>
+
+                  <g id="rongonCluster">
+                    <g transform="translate(100, 56)">
+                      <ellipse cx="0" cy="-12" rx="7" ry="11" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="12" cy="0" rx="11" ry="7" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="0" cy="12" rx="7" ry="11" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="-12" cy="0" rx="11" ry="7" fill="url(#rongonPetalGrad)"/>
+                      <circle cx="0" cy="0" r="4" fill="#FFD166"/>
+                    </g>
+                    <g transform="translate(136, 78)">
+                      <ellipse cx="0" cy="-11" rx="6.5" ry="10.5" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="11" cy="0" rx="10.5" ry="6.5" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="0" cy="11" rx="6.5" ry="10.5" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="-11" cy="0" rx="10.5" ry="6.5" fill="url(#rongonPetalGrad)"/>
+                      <circle cx="0" cy="0" r="3.8" fill="#FFD166"/>
+                    </g>
+                    <g transform="translate(134, 116)">
+                      <ellipse cx="0" cy="-11" rx="6.5" ry="10.5" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="11" cy="0" rx="10.5" ry="6.5" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="0" cy="11" rx="6.5" ry="10.5" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="-11" cy="0" rx="10.5" ry="6.5" fill="url(#rongonPetalGrad)"/>
+                      <circle cx="0" cy="0" r="3.8" fill="#FFD166"/>
+                    </g>
+                    <g transform="translate(100, 134)">
+                      <ellipse cx="0" cy="-11" rx="6.5" ry="10.5" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="11" cy="0" rx="10.5" ry="6.5" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="0" cy="11" rx="6.5" ry="10.5" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="-11" cy="0" rx="10.5" ry="6.5" fill="url(#rongonPetalGrad)"/>
+                      <circle cx="0" cy="0" r="3.8" fill="#FFD166"/>
+                    </g>
+                    <g transform="translate(66, 116)">
+                      <ellipse cx="0" cy="-11" rx="6.5" ry="10.5" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="11" cy="0" rx="10.5" ry="6.5" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="0" cy="11" rx="6.5" ry="10.5" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="-11" cy="0" rx="10.5" ry="6.5" fill="url(#rongonPetalGrad)"/>
+                      <circle cx="0" cy="0" r="3.8" fill="#FFD166"/>
+                    </g>
+                    <g transform="translate(64, 78)">
+                      <ellipse cx="0" cy="-11" rx="6.5" ry="10.5" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="11" cy="0" rx="10.5" ry="6.5" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="0" cy="11" rx="6.5" ry="10.5" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="-11" cy="0" rx="10.5" ry="6.5" fill="url(#rongonPetalGrad)"/>
+                      <circle cx="0" cy="0" r="3.8" fill="#FFD166"/>
+                    </g>
+                    <g transform="translate(100, 96)">
+                      <ellipse cx="0" cy="-13" rx="7.5" ry="12" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="13" cy="0" rx="12" ry="7.5" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="0" cy="13" rx="7.5" ry="12" fill="url(#rongonPetalGrad)"/>
+                      <ellipse cx="-13" cy="0" rx="12" ry="7.5" fill="url(#rongonPetalGrad)"/>
+                      <circle cx="0" cy="0" r="4.5" fill="#FFD166"/>
+                    </g>
+                  </g>
+                </svg>
+              </button>
+              <button class="flower-prompt" id="flowerPromptBtn" type="button">এবার ফুল ছুঁয়ে দাও</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             SLIDE 3: PHOTO GALLERY & FINAL TYPEWRITER WISHES
+             ================================================================ -->
+        <section class="slide slide-3" data-slide="2" aria-hidden="true">
+          <div class="scrapbook-layout">
+
+            <div class="frame-wrap">
+              <span class="paper-tape tl" aria-hidden="true"></span>
+              <span class="paper-tape tr" aria-hidden="true"></span>
+              <span class="paper-tape bm" aria-hidden="true"></span>
+
+              <div class="frame">
+                <div class="inner">
+                  <div class="photo-viewport" id="photoViewport" aria-label="মহুয়া মৌ-এর ছবির অ্যালবাম">
+                    <div class="photo-fallback" id="photoFallback">
+                      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="3" y="3" width="18" height="18" rx="3"/>
+                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                        <polyline points="21 15 16 10 5 21"/>
+                      </svg>
+                      <span>মহুয়া মৌ</span>
+                    </div>
+                  </div>
+                </div>
+                <span class="frame-caption">শুভ জন্মদিন 🌸</span>
+              </div>
+
+              <span class="deco" style="left:-8%;top:18%;font-size:calc(var(--u)*6);color:#ff6b9d" aria-hidden="true">♥</span>
+              <span class="deco" style="right:-8%;top:22%;font-size:calc(var(--u)*5.5);color:#8c5cff;animation-delay:.7s" aria-hidden="true">✦</span>
+              <span class="deco" style="left:-6%;bottom:12%;font-size:calc(var(--u)*5);color:#ffb300;animation-delay:1.1s" aria-hidden="true">★</span>
+            </div>
+
+            <h1 class="finale-heading">শুভ জন্মদিন, মহুয়া মৌ</h1>
+
+            <div class="wishes-container" id="wishesContainer" aria-live="polite">
+              <p class="wish-line" data-wish-line="0"></p>
+              <p class="wish-line" data-wish-line="1"></p>
+              <p class="wish-line" data-wish-line="2"></p>
+              <p class="wish-line" data-wish-line="3"></p>
+              <p class="wish-line" data-wish-line="4"></p>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Docked Bottom Controls: Home (Left) & Play/Pause Music (Right) -->
+      <nav class="bottom-dock" aria-label="নেভিগেশন ও সঙ্গীত নিয়ন্ত্রণ">
+        <button class="dock-btn" id="homeBtn" type="button" aria-label="প্রথম স্লাইডে ফিরে যান">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+          </svg>
+        </button>
+
+        <button class="dock-btn" id="musicBtn" type="button" aria-label="আবহ সঙ্গীত চালু বা বিরতি দিন" aria-pressed="false">
+          <svg id="iconPlay" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg id="iconPause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden>
+            <rect x="6" y="5" width="4" height="14" rx="1"/>
+            <rect x="14" y="5" width="4" height="14" rx="1"/>
+          </svg>
+        </button>
+      </nav>
+
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ========================================================================
+         1. PHOTOGRAPHY CONFIGURATION (EDITABLE LIST OF 3–5 PORTRAIT PHOTOS)
+         ======================================================================== */
+      const birthdayPhotos = [
+        'assets/m-01.jpg',
+        'assets/m-02.jpg',
+        'assets/m-03.jpg',
+        'assets/m-04.jpg',
+        'assets/m-05.jpg'
+      ];
+
+      /* ========================================================================
+         2. CONSTANTS & STATE
+         ======================================================================== */
+      // Fixed Target: 9 December 2026, 12:00 AM Bangladesh Standard Time (UTC+6)
+      // 00:00:00 +06:00 equals 2026-12-08T18:00:00Z
+      const TARGET_TIMESTAMP_MS = Date.UTC(2026, 11, 4, 18, 0, 0);
+
+      const wishesList = [
+        'তোমার প্রতিটি সকাল শুরু হোক নতুন সম্ভাবনার আলোয়।',
+        'স্বপ্নগুলো ছুঁয়ে যাক সাফল্যের নতুন দিগন্ত।',
+        'হাসি, আনন্দ আর ভালোবাসায় ভরে উঠুক প্রতিটি দিন।',
+        'সবসময় নিজের মতো করে সুন্দর থেকো।',
+        'তোমার জন্য রইল অনেক অনেক শুভকামনা। ❤️'
+      ];
+
+      const state = {
+        currentSlide: 0,
+        isUnlocked: false,
+        alertTimer: null,
+        bloomTransitioning: false,
+        typewriterStarted: false,
+        typewriterTimer: null,
+        slideshowTimer: null,
+        activePhotoIdx: 0,
+        loadedImages: []
+      };
+
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+      const slides = $$('.slide');
+      const stepDots = $$('.step-dot');
+      const lockAlert = $('#lockAlert');
+      const countdownGrid = $('#countdownGrid');
+      const readyBanner = $('#readyBanner');
+      const giftBoxBtn = $('#giftBoxBtn');
+      const openPromptBtn = $('#openPromptBtn');
+      const rongonBtn = $('#rongonBtn');
+      const flowerPromptBtn = $('#flowerPromptBtn');
+      const rongonArea = $('#rongonArea');
+      const homeBtn = $('#homeBtn');
+      const musicBtn = $('#musicBtn');
+      const iconPlay = $('#iconPlay');
+      const iconPause = $('#iconPause');
+      const padText = $('#padText');
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ========================================================================
+         3. BENGALI NUMERAL FORMATTER & COUNTDOWN LOGIC (UTC+6 FIXED)
+         ======================================================================== */
+      const bnMap = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      function toBengaliDigits(num) {
+        return String(Math.max(0, Math.floor(num)))
+          .padStart(2, '0')
+          .replace(/\d/g, (digit) => bnMap[digit]);
+      }
+
+      const timerEls = {
+        days: $('#cdDays'),
+        hours: $('#cdHours'),
+        minutes: $('#cdMinutes'),
+        seconds: $('#cdSeconds')
+      };
+
+      const prevTimeStrings = { days: '', hours: '', minutes: '', seconds: '' };
+
+      function updateTimerCell(el, key, valueStr) {
+        if (prevTimeStrings[key] !== valueStr) {
+          el.textContent = valueStr;
+          prevTimeStrings[key] = valueStr;
+          if (!prefersReducedMotion) {
+            el.classList.remove('tick-pop');
+            void el.offsetWidth;
+            el.classList.add('tick-pop');
+          }
+        }
+      }
+
+      function evaluateCountdown() {
+        const now = Date.now();
+        const diff = TARGET_TIMESTAMP_MS - now;
+
+        if (diff <= 0) {
+          if (!state.isUnlocked) {
+            state.isUnlocked = true;
+            countdownGrid.hidden = true;
+            readyBanner.hidden = false;
+            giftBoxBtn.classList.add('is-unlocked');
+          }
+          return;
+        }
+
+        const totalSeconds = Math.floor(diff / 1000);
+        const days = Math.floor(totalSeconds / 86400);
+        const hours = Math.floor((totalSeconds % 86400) / 3600);
+        const minutes = Math.floor((totalSeconds % 3600) / 60);
+        const seconds = totalSeconds % 60;
+
+        updateTimerCell(timerEls.days, 'days', toBengaliDigits(days));
+        updateTimerCell(timerEls.hours, 'hours', toBengaliDigits(hours));
+        updateTimerCell(timerEls.minutes, 'minutes', toBengaliDigits(minutes));
+        updateTimerCell(timerEls.seconds, 'seconds', toBengaliDigits(seconds));
+      }
+
+      evaluateCountdown();
+      setInterval(evaluateCountdown, 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) evaluateCountdown();
+      });
+
+      /* ========================================================================
+         4. LETTER TEXT AUTO-FIT (KEEPS THE FULL LETTER INSIDE THE PAPER)
+         ======================================================================== */
+      function fitLetterText() {
+        padText.style.fontSize = '';
+        let fs = parseFloat(getComputedStyle(padText).fontSize);
+        let guard = 0;
+        while (padText.scrollHeight > padText.clientHeight + 1 && fs > 9 && guard++ < 60) {
+          fs -= 0.5;
+          padText.style.fontSize = fs + 'px';
+        }
+      }
+
+      window.addEventListener('resize', fitLetterText);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(fitLetterText);
+      }
+      fitLetterText();
+
+      /* ========================================================================
+         5. SLIDE NAVIGATION SYSTEM
+         ======================================================================== */
+      function goToSlide(targetIndex) {
+        if (targetIndex < 0 || targetIndex >= slides.length) return;
+        if (targetIndex === state.currentSlide) return;
+
+        if (targetIndex > 0 && !state.isUnlocked) {
+          showLockAlert();
+          return;
+        }
+
+        const currentEl = slides[state.currentSlide];
+        const nextEl = slides[targetIndex];
+
+        currentEl.classList.remove('is-active');
+        currentEl.classList.add('is-exiting');
+        currentEl.setAttribute('aria-hidden', 'true');
+
+        setTimeout(() => {
+          currentEl.classList.remove('is-exiting');
+        }, 460);
+
+        nextEl.classList.add('is-active');
+        nextEl.setAttribute('aria-hidden', 'false');
+
+        state.currentSlide = targetIndex;
+        stepDots.forEach((dot, idx) => {
+          dot.classList.toggle('is-active', idx === targetIndex);
+        });
+
+        if (targetIndex === 1) {
+          state.bloomTransitioning = false;
+          rongonBtn.classList.remove('is-blooming');
+          fitLetterText();
+        }
+
+        if (targetIndex === 2) {
+          startPhotoSlideshow();
+          startTypewriterOnce();
+        } else {
+          stopPhotoSlideshow();
+        }
+      }
+
+      /* ========================================================================
+         6. SLIDE 1 GIFT BOX & FLOATING RED ALERT
+         ======================================================================== */
+      function showLockAlert() {
+        lockAlert.classList.add('is-visible');
+        if (state.alertTimer) {
+          clearTimeout(state.alertTimer);
+        }
+        state.alertTimer = setTimeout(() => {
+          lockAlert.classList.remove('is-visible');
+          state.alertTimer = null;
+        }, 2500);
+      }
+
+      function handleGiftInteraction() {
+        evaluateCountdown();
+        if (!state.isUnlocked) {
+          showLockAlert();
+        } else {
+          goToSlide(1);
+        }
+      }
+
+      giftBoxBtn.addEventListener('click', handleGiftInteraction);
+      openPromptBtn.addEventListener('click', handleGiftInteraction);
+
+      /* ========================================================================
+         7. SLIDE 2 RONGON FLOWER BLOOMING INTERACTION
+         ======================================================================== */
+      function spawnReleasedPetals() {
+        if (prefersReducedMotion) return;
+        const vectors = [
+          { tx: '-54px', ty: '-48px', rot: '-45deg' },
+          { tx: '58px', ty: '-44px', rot: '50deg' },
+          { tx: '-64px', ty: '14px', rot: '-70deg' },
+          { tx: '66px', ty: '18px', rot: '65deg' },
+          { tx: '0px', ty: '-66px', rot: '25deg' }
+        ];
+
+        vectors.forEach((v) => {
+          const petal = document.createElement('span');
+          petal.className = 'released-petal';
+          petal.style.left = '50%';
+          petal.style.top = '42%';
+          petal.style.setProperty('--tx', v.tx);
+          petal.style.setProperty('--ty', v.ty);
+          petal.style.setProperty('--rot', v.rot);
+          rongonArea.appendChild(petal);
+          setTimeout(() => petal.remove(), 950);
+        });
+      }
+
+      function handleRongonTouch() {
+        if (state.currentSlide !== 1 || state.bloomTransitioning) return;
+        state.bloomTransitioning = true;
+
+        rongonBtn.classList.add('is-blooming');
+        spawnReleasedPetals();
+
+        const delay = prefersReducedMotion ? 120 : 720;
+        setTimeout(() => {
+          goToSlide(2);
+        }, delay);
+      }
+
+      rongonBtn.addEventListener('click', handleRongonTouch);
+      flowerPromptBtn.addEventListener('click', handleRongonTouch);
+
+      /* ========================================================================
+         8. SLIDE 3 PHOTO SLIDESHOW (SUPPORTS 1 TO 5 IMAGES GRACEFULLY)
+         ======================================================================== */
+      const photoViewport = $('#photoViewport');
+      const photoFallback = $('#photoFallback');
+
+      function initPhotos() {
+        if (!Array.isArray(birthdayPhotos) || birthdayPhotos.length === 0) return;
+
+        birthdayPhotos.forEach((src, index) => {
+          const img = document.createElement('img');
+          img.className = 'photo-slide';
+          img.alt = `মহুয়া মৌ-এর স্মৃতি ${toBengaliDigits(index + 1)}`;
+          img.loading = index === 0 ? 'eager' : 'lazy';
+          img.decoding = 'async';
+
+          img.addEventListener('load', () => {
+            photoFallback.hidden = true;
+            state.loadedImages.push(img);
+            if (state.loadedImages.length === 1) {
+              img.classList.add('is-visible');
+            }
+          });
+
+          img.addEventListener('error', () => {
+            img.remove();
+          });
+
+          img.src = src;
+          photoViewport.appendChild(img);
+        });
+      }
+
+      function startPhotoSlideshow() {
+        stopPhotoSlideshow();
+        if (state.loadedImages.length <= 1) return;
+
+        state.slideshowTimer = setInterval(() => {
+          if (state.loadedImages.length <= 1) return;
+          state.loadedImages[state.activePhotoIdx].classList.remove('is-visible');
+          state.activePhotoIdx = (state.activePhotoIdx + 1) % state.loadedImages.length;
+          state.loadedImages[state.activePhotoIdx].classList.add('is-visible');
+        }, 3500);
+      }
+
+      function stopPhotoSlideshow() {
+        if (state.slideshowTimer) {
+          clearInterval(state.slideshowTimer);
+          state.slideshowTimer = null;
+        }
+      }
+
+      initPhotos();
+
+      /* ========================================================================
+         9. SLIDE 3 SEQUENTIAL BENGALI TYPEWRITER EFFECT
+         ======================================================================== */
+      function startTypewriterOnce() {
+        if (state.typewriterStarted) return;
+        state.typewriterStarted = true;
+
+        const lineElements = wishesList.map((_, idx) => $(`[data-wish-line="${idx}"]`));
+
+        const segmentText = (str) => {
+          if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+            const segmenter = new Intl.Segmenter('bn', { granularity: 'grapheme' });
+            return Array.from(segmenter.segment(str), (s) => s.segment);
+          }
+          return Array.from(str);
+        };
+
+        if (prefersReducedMotion) {
+          wishesList.forEach((text, idx) => {
+            if (lineElements[idx]) lineElements[idx].textContent = text;
+          });
+          return;
+        }
+
+        const cursor = document.createElement('span');
+        cursor.className = 'type-cursor';
+        cursor.setAttribute('aria-hidden', 'true');
+
+        let lineIdx = 0;
+        let charIdx = 0;
+        let currentGraphemes = segmentText(wishesList[0]);
+
+        function typeNextChar() {
+          if (lineIdx >= wishesList.length) {
+            cursor.remove();
+            return;
+          }
+
+          const targetEl = lineElements[lineIdx];
+          if (charIdx === 0) {
+            targetEl.textContent = '';
+            targetEl.appendChild(cursor);
+          }
+
+          if (charIdx < currentGraphemes.length) {
+            cursor.insertAdjacentText('beforebegin', currentGraphemes[charIdx]);
+            charIdx++;
+            state.typewriterTimer = setTimeout(typeNextChar, 46);
+          } else {
+            lineIdx++;
+            if (lineIdx < wishesList.length) {
+              charIdx = 0;
+              currentGraphemes = segmentText(wishesList[lineIdx]);
+              state.typewriterTimer = setTimeout(typeNextChar, 320);
+            } else {
+              setTimeout(() => cursor.remove(), 900);
+            }
+          }
+        }
+
+        state.typewriterTimer = setTimeout(typeNextChar, 350);
+      }
+
+      /* ========================================================================
+         10. AMBIENT INSTRUMENTAL BIRTHDAY MELODY (WEB AUDIO API)
+         ======================================================================== */
+      const musicState = {
+        ctx: null,
+        masterGain: null,
+        isPlaying: false,
+        userPaused: false,
+        stepTimer: null,
+        noteIdx: 0
+      };
+
+      const ambientScore = [
+        [261.63, 1.0], [329.63, 1.0], [392.00, 1.5], [523.25, 2.0],
+        [493.88, 1.0], [392.00, 1.0], [329.63, 2.0],
+        [293.66, 1.0], [349.23, 1.0], [440.00, 1.5], [587.33, 2.0],
+        [523.25, 1.0], [440.00, 1.0], [349.23, 2.0],
+        [261.63, 1.0], [392.00, 1.0], [493.88, 1.5], [523.25, 2.5],
+        [392.00, 1.0], [329.63, 1.0], [261.63, 2.5]
+      ];
+
+      function initAudioContext() {
+        if (!musicState.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return false;
+          musicState.ctx = new AudioCtx();
+          musicState.masterGain = musicState.ctx.createGain();
+          musicState.masterGain.gain.value = 0.065;
+          musicState.masterGain.connect(musicState.ctx.destination);
+        }
+        return true;
+      }
+
+      function updateMusicButtonUI(playing) {
+        musicBtn.classList.toggle('is-playing', playing);
+        musicBtn.setAttribute('aria-pressed', String(playing));
+        iconPlay.hidden = playing;
+        iconPause.hidden = !playing;
+      }
+
+      function scheduleNextAmbientNote() {
+        if (!musicState.isPlaying || musicState.userPaused || !musicState.ctx) return;
+
+        const [freq, beats] = ambientScore[musicState.noteIdx];
+        musicState.noteIdx = (musicState.noteIdx + 1) % ambientScore.length;
+
+        const now = musicState.ctx.currentTime;
+        const durationSec = beats * 0.72;
+
+        const oscMain = musicState.ctx.createOscillator();
+        const oscHarmonic = musicState.ctx.createOscillator();
+        const noteGain = musicState.ctx.createGain();
+
+        oscMain.type = 'sine';
+        oscMain.frequency.setValueAtTime(freq, now);
+
+        oscHarmonic.type = 'triangle';
+        oscHarmonic.frequency.setValueAtTime(freq * 2, now);
+
+        const harmonicGain = musicState.ctx.createGain();
+        harmonicGain.gain.value = 0.14;
+
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.exponentialRampToValueAtTime(0.42, now + 0.08);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec + 0.95);
+
+        oscMain.connect(noteGain);
+        oscHarmonic.connect(harmonicGain);
+        harmonicGain.connect(noteGain);
+        noteGain.connect(musicState.masterGain);
+
+        oscMain.start(now);
+        oscHarmonic.start(now);
+        oscMain.stop(now + durationSec + 1.0);
+        oscHarmonic.stop(now + durationSec + 1.0);
+
+        musicState.stepTimer = setTimeout(scheduleNextAmbientNote, durationSec * 1000);
+      }
+
+      async function startAmbientMusic() {
+        if (musicState.userPaused || musicState.isPlaying) return;
+        if (!initAudioContext()) return;
+
+        try {
+          if (musicState.ctx.state === 'suspended') {
+            await musicState.ctx.resume();
+          }
+          if (musicState.ctx.state === 'running') {
+            musicState.isPlaying = true;
+            updateMusicButtonUI(true);
+            scheduleNextAmbientNote();
+          }
+        } catch (_) {}
+      }
+
+      function pauseAmbientMusic() {
+        musicState.isPlaying = false;
+        if (musicState.stepTimer) {
+          clearTimeout(musicState.stepTimer);
+          musicState.stepTimer = null;
+        }
+        updateMusicButtonUI(false);
+      }
+
+      startAmbientMusic();
+      const unlockAudioOnFirstGesture = () => {
+        if (!musicState.userPaused && !musicState.isPlaying) {
+          startAmbientMusic();
+        }
+        if (musicState.isPlaying) {
+          ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
+            window.removeEventListener(evt, unlockAudioOnFirstGesture);
+          });
+        }
+      };
+
+      ['pointerdown', 'keydown', 'touchstart'].forEach((evt) => {
+        window.addEventListener(evt, unlockAudioOnFirstGesture, { passive: true });
+      });
+
+      /* ========================================================================
+         11. HOME & MUSIC CONTROL HANDLERS
+         ======================================================================== */
+      homeBtn.addEventListener('click', () => {
+        goToSlide(0);
+      });
+
+      musicBtn.addEventListener('click', () => {
+        if (musicState.isPlaying) {
+          musicState.userPaused = true;
+          pauseAmbientMusic();
+        } else {
+          musicState.userPaused = false;
+          startAmbientMusic();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Home') {
+          goToSlide(0);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
