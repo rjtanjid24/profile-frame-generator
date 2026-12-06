@@ -6,18 +6,20 @@
   <meta name="theme-color" content="#FFF9F5">
   <title>শুভ জন্মদিন, মহুয়া মৌ</title>
 
-  <!-- Preload StarNews Fonts -->
-  <link rel="preload" href="https://starnews.com.bd/fonts/new/StarNews-Bold-V1.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="https://starnews.com.bd/fonts/new/StarNews-SemiBold-V1.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="https://starnews.com.bd/fonts/new/StarNews-Regular-V1.1.woff2" as="font" type="font/woff2" crossorigin>
+ <!-- Google Fonts: Hind Siliguri fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Preload StarNews Fonts from assets folder -->
+  <link rel="preload" href="assets/StarNews-Bold-V1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/StarNews-SemiBold-V1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/StarNews-Regular-V1.1.woff2" as="font" type="font/woff2" crossorigin>
 
   <style>
-    /* ==========================================================================
-       1. FONT DECLARATIONS & CSS VARIABLES
-       ========================================================================== */
     @font-face {
       font-family: 'StarNews';
-      src: url('https://starnews.com.bd/fonts/new/StarNews-Regular-V1.1.woff2') format('woff2');
+      src: url('assets/StarNews-Regular-V1.1.woff2') format('woff2');
       font-weight: 400;
       font-style: normal;
       font-display: swap;
@@ -25,7 +27,7 @@
 
     @font-face {
       font-family: 'StarNews';
-      src: url('https://starnews.com.bd/fonts/new/StarNews-SemiBold-V1.woff2') format('woff2');
+      src: url('assets/StarNews-SemiBold-V1.woff2') format('woff2');
       font-weight: 600;
       font-style: normal;
       font-display: swap;
@@ -33,7 +35,7 @@
 
     @font-face {
       font-family: 'StarNews';
-      src: url('https://starnews.com.bd/fonts/new/StarNews-Bold-V1.woff2') format('woff2');
+      src: url('assets/StarNews-Bold-V1.woff2') format('woff2');
       font-weight: 700;
       font-style: normal;
       font-display: swap;
@@ -54,8 +56,8 @@
       --alert-red: #B82942;
       --paper-ink: #4a2b57;
       --paper-rose: #c92a5b;
-      --font-primary: 'StarNews', system-ui, -apple-system, sans-serif;
-    }
+      --font-primary: 'StarNews', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+      }
 
     /* ==========================================================================
        2. GLOBAL RESET & RESPONSIVE VIEWPORT SHELL
